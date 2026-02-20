@@ -5,3 +5,5 @@
 3. I didn’t add any accessibility patterns, but I’m aware of them.
 4. For simplicity, I didn’t use an Observer in JS to monitor screen changes in real time, so if you switch from desktop to mobile in the browser, you’ll need to refresh the page.
 5. I couldn’t find any documentation on how to customize the scrollbar using Tailwind without a plugin, so I did it with CSS. However, it’s not working properly in Safari. I’m aware of this, but it would take more time to find a proper workaround.
+
+### Live Demo - https://eugenekasimov.github.io/platter-challenge/
