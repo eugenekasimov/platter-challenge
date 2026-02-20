@@ -137,6 +137,7 @@ class BestSellersSection extends HTMLElement {
     productCard.classList.add("flex", "flex-col", "gap-[16px]");
     productTitle.classList.add("font-normal", "text-[18px]", "tracking-[3%]");
     productPrice.classList.add("font-medium", "text-[16px]", "tracking-[0%]");
+    productRating.classList.add("text-[#707070]", "text-[12px]", "font-normal");
     productImage.classList.add(
       "w-[355px]",
       "aspect-square",
@@ -147,6 +148,7 @@ class BestSellersSection extends HTMLElement {
     productCard.setAttribute("id", product.id);
     productTitle.innerText = product.title.toUpperCase();
     productPrice.innerText = `$${product.price.toFixed(2)}`;
+    productRating.innerText = `${product.reviews.toLocaleString()} Reviews`;
     productImage.setAttribute("src", product.images.url1);
 
     productInfo.append(productTitle);
