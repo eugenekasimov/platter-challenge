@@ -139,11 +139,15 @@ class BestSellersSection extends HTMLElement {
       "product-cards-container",
     );
     this.showMoreBtn = document.getElementById("show-more-btn");
-    const isMobile = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
+    const isMobile = window.matchMedia(
+      `(max-width: ${MOBILE_BREAKPOINT}px)`,
+    ).matches;
 
     if (isMobile) {
       this.addProductCards(PRODUCTS.slice(0, MOBILE_INITIAL_COUNT));
-      this.showMoreBtn?.addEventListener("click", () => this.loadMoreProducts());
+      this.showMoreBtn?.addEventListener("click", () =>
+        this.loadMoreProducts(),
+      );
     } else {
       this.addProductCards(PRODUCTS);
     }
@@ -237,7 +241,11 @@ class BestSellersSection extends HTMLElement {
     productCard.setAttribute("tabindex", "0");
     if (options.animate) {
       productCard.setAttribute("data-animate-in", "");
-      productCard.classList.add("opacity-0", "transition-opacity", "duration-300");
+      productCard.classList.add(
+        "opacity-0",
+        "transition-opacity",
+        "duration-300",
+      );
     }
 
     productTitle.innerText = product.title.toUpperCase();
