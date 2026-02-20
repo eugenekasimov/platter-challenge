@@ -13,6 +13,8 @@ const PRODUCTS = [
     price: 21.0,
     stars: 4.3,
     reviews: 1256,
+    label: "best seller",
+    discount: 10,
   },
   {
     id: id++,
@@ -24,6 +26,8 @@ const PRODUCTS = [
     price: 27.0,
     stars: 3.5,
     reviews: 3434,
+    label: "best seller",
+    discount: 20,
   },
   {
     id: id++,
@@ -35,6 +39,7 @@ const PRODUCTS = [
     price: 35.0,
     stars: 4,
     reviews: 443,
+    label: "best seller",
   },
   {
     id: id++,
@@ -46,6 +51,8 @@ const PRODUCTS = [
     price: 13.0,
     stars: 5,
     reviews: 4113,
+    label: "best seller",
+    discount: 5,
   },
   {
     id: id++,
@@ -57,6 +64,7 @@ const PRODUCTS = [
     price: 54.0,
     stars: 2,
     reviews: 145,
+    label: "best seller",
   },
   {
     id: id++,
@@ -68,6 +76,8 @@ const PRODUCTS = [
     price: 76.0,
     stars: 5,
     reviews: 14789,
+    label: "best seller",
+    discount: 15,
   },
   {
     id: id++,
@@ -79,6 +89,7 @@ const PRODUCTS = [
     price: 154.0,
     stars: 4,
     reviews: 14588,
+    label: "best seller",
   },
   {
     id: id++,
@@ -90,6 +101,7 @@ const PRODUCTS = [
     price: 26.0,
     stars: 5,
     reviews: 12000,
+    label: "best seller",
   },
   {
     id: id++,
@@ -101,6 +113,8 @@ const PRODUCTS = [
     price: 254.0,
     stars: 4,
     reviews: 87345,
+    label: "best seller",
+    discount: 20,
   },
   {
     id: id++,
@@ -112,20 +126,39 @@ const PRODUCTS = [
     price: 10.0,
     stars: 3,
     reviews: 899,
+    label: "best seller",
   },
 ];
+
+const MOBILE_BREAKPOINT = 640;
+const MOBILE_INITIAL_COUNT = 4;
 
 class BestSellersSection extends HTMLElement {
   connectedCallback() {
     this.productCardsContainer = document.getElementById(
       "product-cards-container",
     );
-    this.addProductCards(PRODUCTS);
+    this.showMoreBtn = document.getElementById("show-more-btn");
+    const isMobile = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
+
+    if (isMobile) {
+      this.addProductCards(PRODUCTS.slice(0, MOBILE_INITIAL_COUNT));
+      this.showMoreBtn?.addEventListener("click", () => this.loadMoreProducts());
+    } else {
+      this.addProductCards(PRODUCTS);
+    }
   }
+
+  loadMoreProducts() {
+    const remaining = PRODUCTS.slice(MOBILE_INITIAL_COUNT);
+    this.addProductCards(remaining, { animate: true });
+    this.showMoreBtn?.classList.add("hidden");
+  }
+
   // We would not need to do most of things below on Shopify, because we would describe everything in Liquid and iterate throuh products to get the same result
-  buildProductCard(product) {
+  buildProductCard(product, options = {}) {
     const productCard = document.createElement("div");
-    productCard.classList.add("w-[355px]", "min-w-[355px]");
+    productCard.classList.add("sm:w-[355px]", "sm:min-w-[355px]");
 
     const productInfo = document.createElement("div");
     const productTitle = document.createElement("h2");
@@ -134,9 +167,41 @@ class BestSellersSection extends HTMLElement {
     const productReviewContainer = document.createElement("div");
     const productStars = document.createElement("div");
     const productReviews = document.createElement("p");
+    const productLabel = document.createElement("span");
+
+    let productDiscount = null;
+
+    if (product.discount != null) {
+      productDiscount = document.createElement("span");
+      productDiscount.classList.add(
+        "absolute",
+        "top-3",
+        "right-3",
+        "size-fit",
+        "text-white",
+        "bg-[#5C7962]",
+        "border",
+        "border-black",
+        "rounded-[100px]",
+        "text-[8px]",
+        "sm:text-[10px]",
+        "font-normal",
+        "py-[4px]",
+        "px-[8px]",
+      );
+      productDiscount.innerText = `save ${product.discount}%`.toUpperCase();
+    }
 
     productInfo.classList.add("flex", "flex-col", "gap-[10px]", "px-[12px]");
-    productCard.classList.add("flex", "flex-col", "gap-[16px]");
+    productCard.classList.add(
+      "relative",
+      "col-span-1",
+      "flex",
+      "flex-col",
+      "gap-[16px]",
+      "pb-[8px]",
+      "sm:pb-[16px]",
+    );
     productTitle.classList.add("font-normal", "text-[18px]", "tracking-[3%]");
     productPrice.classList.add("font-medium", "text-[16px]", "tracking-[0%]");
     productReviewContainer.classList.add("flex", "gap-[4px]", "items-center");
@@ -151,13 +216,33 @@ class BestSellersSection extends HTMLElement {
       "aspect-square",
       "rounded-sm",
       "object-cover",
+      "cursor-pointer",
     );
-
+    productLabel.classList.add(
+      "absolute",
+      "border-black",
+      "bg-white",
+      "top-3",
+      "left-3",
+      "size-fit",
+      "border",
+      "rounded-[100px]",
+      "text-[8px]",
+      "sm:text-[10px]",
+      "font-normal",
+      "py-[4px]",
+      "px-[8px]",
+    );
     productCard.setAttribute("id", product.id);
     productCard.setAttribute("tabindex", "0");
+    if (options.animate) {
+      productCard.setAttribute("data-animate-in", "");
+      productCard.classList.add("opacity-0", "transition-opacity", "duration-300");
+    }
 
     productTitle.innerText = product.title.toUpperCase();
     productPrice.innerText = `$${product.price.toFixed(2)}`;
+    productLabel.innerText = product.label.toUpperCase();
 
     productStars.innerHTML = this.getStarsHtml(product);
     productReviews.innerText = `${product.reviews.toLocaleString()} Reviews`;
@@ -168,9 +253,20 @@ class BestSellersSection extends HTMLElement {
     productInfo.append(productTitle);
     productInfo.append(productReviewContainer);
     productInfo.append(productPrice);
+    productCard.append(productLabel);
+    if (productDiscount) productCard.append(productDiscount);
     productCard.append(productImage);
     productCard.append(productInfo);
     this.productCardsContainer.append(productCard);
+
+    if (options.animate) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          productCard.classList.add("opacity-100");
+          productCard.removeAttribute("data-animate-in");
+        });
+      });
+    }
 
     productImage.addEventListener("pointerenter", () =>
       this.setNextImage(product),
@@ -210,9 +306,9 @@ class BestSellersSection extends HTMLElement {
     currentImage?.setAttribute("src", product.images.url1);
   }
 
-  addProductCards(products) {
-    for (let product of products) {
-      this.buildProductCard(product);
+  addProductCards(products, options = {}) {
+    for (const product of products) {
+      this.buildProductCard(product, options);
     }
   }
 }
