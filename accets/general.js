@@ -135,6 +135,9 @@ const MOBILE_INITIAL_COUNT = 4;
 
 class BestSellersSection extends HTMLElement {
   connectedCallback() {
+    this.abortController = new AbortController();
+    const { signal } = this.abortController;
+
     this.productCardsContainer = document.getElementById(
       "product-cards-container",
     );
@@ -145,12 +148,18 @@ class BestSellersSection extends HTMLElement {
 
     if (isMobile) {
       this.addProductCards(PRODUCTS.slice(0, MOBILE_INITIAL_COUNT));
-      this.showMoreBtn?.addEventListener("click", () =>
-        this.loadMoreProducts(),
+      this.showMoreBtn?.addEventListener(
+        "click",
+        () => this.loadMoreProducts(),
+        { signal },
       );
     } else {
       this.addProductCards(PRODUCTS);
     }
+  }
+
+  disconnectedCallback() {
+    this.abortController?.abort();
   }
 
   loadMoreProducts() {
@@ -276,14 +285,27 @@ class BestSellersSection extends HTMLElement {
       });
     }
 
-    productImage.addEventListener("pointerenter", () =>
-      this.setNextImage(product),
+    const { signal } = this.abortController;
+    productImage.addEventListener(
+      "pointerenter",
+      () => this.setNextImage(product),
+      { signal },
     );
-    productImage.addEventListener("pointerleave", () =>
-      this.resetImage(product),
+    productImage.addEventListener(
+      "pointerleave",
+      () => this.resetImage(product),
+      { signal },
     );
-    productCard.addEventListener("focus", () => this.setNextImage(product));
-    productCard.addEventListener("blur", () => this.resetImage(product));
+    productCard.addEventListener(
+      "focus",
+      () => this.setNextImage(product),
+      { signal },
+    );
+    productCard.addEventListener(
+      "blur",
+      () => this.resetImage(product),
+      { signal },
+    );
   }
 
   getStarsHtml(product) {
