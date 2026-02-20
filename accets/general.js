@@ -154,6 +154,8 @@ class BestSellersSection extends HTMLElement {
     );
 
     productCard.setAttribute("id", product.id);
+    productCard.setAttribute("tabindex", "0");
+
     productTitle.innerText = product.title.toUpperCase();
     productPrice.innerText = `$${product.price.toFixed(2)}`;
 
@@ -176,6 +178,8 @@ class BestSellersSection extends HTMLElement {
     productImage.addEventListener("pointerleave", () =>
       this.resetImage(product),
     );
+    productCard.addEventListener("focus", () => this.setNextImage(product));
+    productCard.addEventListener("blur", () => this.resetImage(product));
   }
 
   getStarsHtml(product) {
