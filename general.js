@@ -117,7 +117,50 @@ const PRODUCTS = [
 
 class BestSellersSection extends HTMLElement {
   connectedCallback() {
-    console.log(this);
+    this.productCardsContainer = document.getElementById(
+      "product-cards-container",
+    );
+    this.addProductCards(PRODUCTS);
+  }
+
+  buildProductCard(product) {
+    const productCard = document.createElement("div");
+    productCard.classList.add("w-[355px]", "min-w-[355px]");
+
+    const productInfo = document.createElement("div");
+    const productTitle = document.createElement("h2");
+    const productPrice = document.createElement("p");
+    const productImage = document.createElement("img");
+    const productRating = document.createElement("p");
+
+    productInfo.classList.add("flex", "flex-col", "gap-[10px]", "px-[12px]");
+    productCard.classList.add("flex", "flex-col", "gap-[16px]");
+    productTitle.classList.add("font-normal", "text-[18px]", "tracking-[3%]");
+    productPrice.classList.add("font-medium", "text-[16px]", "tracking-[0%]");
+    productImage.classList.add(
+      "w-[355px]",
+      "aspect-square",
+      "rounded-sm",
+      "object-cover",
+    );
+
+    productCard.setAttribute("id", product.id);
+    productTitle.innerText = product.title.toUpperCase();
+    productPrice.innerText = `$${product.price.toFixed(2)}`;
+    productImage.setAttribute("src", product.images.url1);
+
+    productInfo.append(productTitle);
+    productInfo.append(productRating);
+    productInfo.append(productPrice);
+    productCard.append(productImage);
+    productCard.append(productInfo);
+    this.productCardsContainer.append(productCard);
+  }
+
+  addProductCards(products) {
+    for (let product of products) {
+      this.buildProductCard(product);
+    }
   }
 }
 
