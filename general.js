@@ -11,7 +11,7 @@ const PRODUCTS = [
     },
     title: "Product 1",
     price: 21.0,
-    stars: 5,
+    stars: 4.3,
     reviews: 1256,
   },
   {
@@ -22,7 +22,7 @@ const PRODUCTS = [
     },
     title: "Product 2",
     price: 27.0,
-    stars: 3,
+    stars: 3.5,
     reviews: 3434,
   },
   {
@@ -131,13 +131,21 @@ class BestSellersSection extends HTMLElement {
     const productTitle = document.createElement("h2");
     const productPrice = document.createElement("p");
     const productImage = document.createElement("img");
-    const productRating = document.createElement("p");
+    const productReviewContainer = document.createElement("div");
+    const productStars = document.createElement("div");
+    const productReviews = document.createElement("p");
 
     productInfo.classList.add("flex", "flex-col", "gap-[10px]", "px-[12px]");
     productCard.classList.add("flex", "flex-col", "gap-[16px]");
     productTitle.classList.add("font-normal", "text-[18px]", "tracking-[3%]");
     productPrice.classList.add("font-medium", "text-[16px]", "tracking-[0%]");
-    productRating.classList.add("text-[#707070]", "text-[12px]", "font-normal");
+    productReviewContainer.classList.add("flex", "gap-[4px]", "items-center");
+    productStars.classList.add("flex");
+    productReviews.classList.add(
+      "text-[#707070]",
+      "text-[12px]",
+      "font-normal",
+    );
     productImage.classList.add(
       "w-[355px]",
       "aspect-square",
@@ -148,11 +156,15 @@ class BestSellersSection extends HTMLElement {
     productCard.setAttribute("id", product.id);
     productTitle.innerText = product.title.toUpperCase();
     productPrice.innerText = `$${product.price.toFixed(2)}`;
-    productRating.innerText = `${product.reviews.toLocaleString()} Reviews`;
+
+    productStars.innerHTML = this.getStarsHtml(product);
+    productReviews.innerText = `${product.reviews.toLocaleString()} Reviews`;
     productImage.setAttribute("src", product.images.url1);
 
+    productReviewContainer.append(productStars);
+    productReviewContainer.append(productReviews);
     productInfo.append(productTitle);
-    productInfo.append(productRating);
+    productInfo.append(productReviewContainer);
     productInfo.append(productPrice);
     productCard.append(productImage);
     productCard.append(productInfo);
@@ -164,6 +176,22 @@ class BestSellersSection extends HTMLElement {
     productImage.addEventListener("pointerleave", () =>
       this.resetImage(product),
     );
+  }
+
+  getStarsHtml(product) {
+    const starPath =
+      "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z";
+    const fullStarSvg = `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="${starPath}"/></svg>`;
+    const fullStars = Math.floor(product.stars);
+    const decimalPart = product.stars % 1;
+    let starsHtml = fullStarSvg.repeat(fullStars);
+
+    if (decimalPart > 0) {
+      const gradientId = `star-gradient-${product.id}`;
+      starsHtml += `<svg class="w-3 h-3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="currentColor"/><stop offset="${decimalPart}" stop-color="currentColor"/><stop offset="${decimalPart}" stop-color="#707070"/><stop offset="1" stop-color="#707070"/></linearGradient></defs><path fill="url(#${gradientId})" d="${starPath}"/></svg>`;
+    }
+
+    return starsHtml;
   }
 
   setNextImage(product) {
