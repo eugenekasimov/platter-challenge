@@ -1,3 +1,120 @@
+// Since we don't have Liquid object PRODUCTS I create products objects here to avoid hardcode them in HTML.
+
+let id = 1;
+
+const PRODUCTS = [
+  {
+    id: id++,
+    images: {
+      url1: "https://images.unsplash.com/photo-1761839258075-585182da7521?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1768745294197-00275e02c4f8?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 1",
+    price: 21.0,
+    stars: 5,
+    reviews: 1256,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://images.unsplash.com/photo-1770034285769-4a5a3f410346?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1769708984129-adb918f38ad5?q=80&w=3132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 2",
+    price: 27.0,
+    stars: 3,
+    reviews: 3434,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://plus.unsplash.com/premium_photo-1770413128926-d8a75008e9f3?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1769708526202-247e1fe5691f?q=80&w=2675&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 3",
+    price: 35.0,
+    stars: 4,
+    reviews: 443,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://plus.unsplash.com/premium_photo-1770413128926-d8a75008e9f3?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1769708526202-247e1fe5691f?q=80&w=2675&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 4",
+    price: 13.0,
+    stars: 5,
+    reviews: 4113,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://images.unsplash.com/photo-1769670172608-f741dd969509?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1761839257647-df30867afd54?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 5",
+    price: 54.0,
+    stars: 2,
+    reviews: 145,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://images.unsplash.com/photo-1769540209459-ae620b0390ce?q=80&w=2671&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1769784496637-252665a3b370?q=80&w=2671&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 6",
+    price: 76.0,
+    stars: 5,
+    reviews: 14789,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://plus.unsplash.com/premium_photo-1771417317084-9e1b654b6d32?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1769881846576-959f7e84ce32?q=80&w=1972&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 7",
+    price: 154.0,
+    stars: 4,
+    reviews: 14588,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://images.unsplash.com/photo-1770112854553-4f496e5e911d?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1770101178790-a3de146d180b?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 8",
+    price: 26.0,
+    stars: 5,
+    reviews: 12000,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://images.unsplash.com/photo-1761839258605-d1b118266ccc?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1770069978018-e2916fffb3fa?q=80&w=2669&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 9",
+    price: 254.0,
+    stars: 4,
+    reviews: 87345,
+  },
+  {
+    id: id++,
+    images: {
+      url1: "https://images.unsplash.com/photo-1770419252624-e14e9f9de640?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url2: "https://images.unsplash.com/photo-1771308457683-eef03842c1ed?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    title: "Product 10",
+    price: 10.0,
+    stars: 3,
+    reviews: 899,
+  },
+];
+
 class BestSellersSection extends HTMLElement {
   connectedCallback() {
     console.log(this);
