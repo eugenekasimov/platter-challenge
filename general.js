@@ -122,7 +122,7 @@ class BestSellersSection extends HTMLElement {
     );
     this.addProductCards(PRODUCTS);
   }
-
+  // We would not need to do most of things below on Shopify, because we would describe everything in Liquid and iterate throuh products to get the same result
   buildProductCard(product) {
     const productCard = document.createElement("div");
     productCard.classList.add("w-[355px]", "min-w-[355px]");
@@ -155,6 +155,25 @@ class BestSellersSection extends HTMLElement {
     productCard.append(productImage);
     productCard.append(productInfo);
     this.productCardsContainer.append(productCard);
+
+    productImage.addEventListener("pointerenter", () =>
+      this.setNextImage(product),
+    );
+    productImage.addEventListener("pointerleave", () =>
+      this.resetImage(product),
+    );
+  }
+
+  setNextImage(product) {
+    const card = document.getElementById(`${product.id}`);
+    const currentImage = card?.querySelector("img");
+    currentImage.setAttribute("src", product.images.url2);
+  }
+
+  resetImage(product) {
+    const card = document.getElementById(String(product.id));
+    const currentImage = card?.querySelector("img");
+    currentImage?.setAttribute("src", product.images.url1);
   }
 
   addProductCards(products) {
